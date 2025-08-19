@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-deployment-structure>
+  <!-- Make sub deployments not isolated by default, so they cannot see each others classes without a Class-Path entry -->
+  <ear-subdeployments-isolated>false</ear-subdeployments-isolated>
+  <!-- This corresponds to the top level deployment. For a war this is the war's module, for an ear -->
+  <!-- This is the top level ear module, which contains all the classes in the EAR's lib folder     -->
+  
+  <deployment>
+    <module-alias name="deployment.IdentidadRest_Administracion"></module-alias>
+	<!-- exclude-subsystem prevents a subsystems deployment unit processors running on a deployment -->
+    <!-- which gives basically the same effect as removing the subsystem, but it only affects single deployment -->
+    <!-- This allows you to define additional dependencies, it is the same as using the Dependencies: manifest attribute -->
+    <dependencies>      
+      <module name="org.jboss.ejb-client" export="true"/>
+       <module name="co.gov.dian.muisca.transversales.core.biblioteca" export="true"/>   
+      <module name="co.gov.dian.muisca.transversales.core.arqconfig" export="true"/>	   
+      
+       <module name="deployment.MuiscaSubsistemas" export="true"/> 
+      
+    </dependencies>
+    <exclusions>
+    </exclusions>
+  </deployment>
+</jboss-deployment-structure>
+  
